@@ -88,6 +88,7 @@ function treatClientData(clientData) {
         "CIDADE": clientData.enderecos?.[0]?.cidade?.nome || "",
         "UF": ufSigla, // Usamos a sigla convertida aqui,
         "DESONERACAOICMSSUFRAMA":clientData.ehAreaLivreComercioSuframa || false,
+        "INSCRICAOSUFRAMA":clientData.inscricaoSuframa || false,
         "CEP": clientData.enderecos?.[0]?.cep || "",
         "NOME CONTATO": clientData.contatoCliente?.dados?.[0]?.nomeAbreviado || "",
         "COND. DE PAGTO": clientData.condicaoPagamento?.Result?.Descricao || "",

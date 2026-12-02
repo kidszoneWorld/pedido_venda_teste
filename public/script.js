@@ -1888,12 +1888,20 @@ cnpjInput1.addEventListener('blur', async function () {
             clienteApi["FORMA DE PAGAMENTO DESCRICAO"], clienteApi["ID COND. DE PAGTO"],
             clienteApi["ID NOME CONTATO"], clienteApi["NOME GRUPO CLIENTE"],
             clienteApi["GRUPO CLIENTE"], clienteApi["ATIVO"], clienteApi["SUSPENSO"],
-            clienteApi["DESONERACAOICMSSUFRAMA"]
+            clienteApi["DESONERACAOICMSSUFRAMA"], clienteApi["INSCRICAOSUFRAMA"]
         ]];
 
-        const c = buscarCliente(cnpj);
-        if (!c) return alert('Cliente não encontrado.');
+        console.log("clienteApi['DESONERACAOICMSSUFRAMA'] "+clienteApi['DESONERACAOICMSSUFRAMA']);
+        console.log("clienteApi['INSCRICAOSUFRAMA'] "+ clienteApi['INSCRICAOSUFRAMA']);
+        if (!c) {
+            return alert('Cliente não encontrado.');
+        }
+        
+        let ehContribuenteIcms = document.getElementById('ehContribuinteIcms')
+        ehContribuenteIcms.checked = clienteApi['DESONERACAOICMSSUFRAMA']
 
+        let insrSuframa = document.getElementById('insrSuframa')
+        insrSuframa.value = clienteApi['INSCRICAOSUFRAMA']
         preencherCliente(
             clientesData[1]
         );
@@ -1982,17 +1990,22 @@ codInput1.addEventListener('blur', async function () {
             clienteApi["FORMA DE PAGAMENTO DESCRICAO"], clienteApi["ID COND. DE PAGTO"],
             clienteApi["ID NOME CONTATO"], clienteApi["NOME GRUPO CLIENTE"],
             clienteApi["GRUPO CLIENTE"], clienteApi["ATIVO"], clienteApi["SUSPENSO"],
-            clienteApi["DESONERACAOICMSSUFRAMA"]
+            clienteApi["DESONERACAOICMSSUFRAMA"], clienteApi["INSCRICAOSUFRAMA"]
         ]];
 
         const c = clientesData[1];
-        console.log("clienteApi['DESONERACAOICMSSUFRAMA'] "+clienteApi['DESONERACAOICMSSUFRAMA'])
+        console.log("clienteApi['DESONERACAOICMSSUFRAMA'] "+clienteApi['DESONERACAOICMSSUFRAMA']);
+        console.log("clienteApi['INSCRICAOSUFRAMA'] "+ clienteApi['INSCRICAOSUFRAMA']);
         if (!c) {
             return alert('Cliente não encontrado.');
         }
         
         let ehContribuenteIcms = document.getElementById('ehContribuinteIcms')
         ehContribuenteIcms.checked = clienteApi['DESONERACAOICMSSUFRAMA']
+
+        let insrSuframa = document.getElementById('insrSuframa')
+        insrSuframa.value = clienteApi['INSCRICAOSUFRAMA']
+        
 
         preencherCliente(clientesData[1]);
         const clienteCodigo =
@@ -2542,19 +2555,19 @@ function adicionarNovaLinha(){
 }
 
 function getCfop(item){
-
     const origem = Number(item.origem || 0)
     const uf = document.getElementById('uf').value
     const motivo7 = document.getElementById('ehContribuinteIcms').checked //retorna true se tiver marcado
     const bonifica = document.getElementById('tipo_pedido').value
+    const inscrSuframa = document.getElementById('insrSuframa').value
     let cfop = ''
 
-    console.log(origem, uf, motivo7, bonifica)
+    console.log(origem, uf, motivo7, bonifica, inscrSuframa)
 
     //importados
     if(origem === 2){
         console.log("Importados")
-        if(motivo7 == false && uf != 'SC'){
+        if(motivo7 == false && uf != 'SC' && inscrSuframa == 'false'){ // faturamento outros estados
             if(bonifica != 'Venda'){
                 cfop = '6.910-0'
                 console.log('cfop bonifica outros estados '+ cfop)
@@ -2564,7 +2577,7 @@ function getCfop(item){
                 console.log('cfop venda outros estados '+ cfop)
             }
         }
-        else if(uf == 'SC'){
+        else if(uf == 'SC'){ // faturamento SC
             if(bonifica != 'Venda'){
                 cfop = '5.910-0'
                 console.log('cfop bonifica SC '+ cfop)
@@ -2574,24 +2587,47 @@ function getCfop(item){
                 console.log('cfop venda SC '+ cfop)
             }
         }
-        else if(motivo7 == true){
+        else if(motivo7 == false && inscrSuframa != 'false'){ // cliente sem desoneração mas com código de suframa (só insenção ipi)
             if(uf == 'AM'){
-                if(bonifica != 'Venda'){
-                    cfop = '6.910-1'
+                if(bonifica != 'Venda'){ //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO (enquadramento de ipi: ___ puxa pela exceção)
+                    cfop = '6.910-0'
                     console.log('cfop bonifica ZFM '+ cfop)
                 }
                 else{
-                    cfop = '6.102-3'
+                    cfop = '6.102-1' //VENDA P/ FORA DO ESTADO (AREA DE LIVRE COMERCIO E ZFM -S/IPI)
+                    console.log('cfop venda ZFM '+ cfop)
+                }
+            }
+            else{
+                if(bonifica != 'Venda'){ //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO (enquadramento de ipi: ___ puxa pela exceção)
+                    cfop = '6.910-0'
+                    console.log('cfop bonifica ZFM '+ cfop)
+                }
+                else{
+                    cfop = '6.102-1' //VENDA P/ FORA DO ESTADO (AREA DE LIVRE COMERCIO E ZFM -S/IPI)
+                    console.log('cfop venda ZFM '+ cfop)
+                }
+            }
+        }
+        
+        else if(motivo7 == true){ // cliente ALC ou ZFM Com desoneração de IPI e ICMS
+            if(uf == 'AM'){
+                if(bonifica != 'Venda'){
+                    cfop = '6.910-1' //BONIFICAÇÃO /AMOSTRA/ BRINDE - ZFM
+                    console.log('cfop bonifica ZFM '+ cfop)
+                }
+                else{
+                    cfop = '6.102-3' //VENDA P/ FORA DO ESTADO (SUFRAMA - ISENÇÃO IPI)
                     console.log('cfop venda ZFM '+ cfop)
                 }
             }
             else{
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-5'
+                    cfop = '6.910-3' //BONIFICAÇÃO / DOAÇAO / BRINDE -ALC 040
                     console.log('cfop bonifica ALC '+ cfop)
                 }
                 else{
-                    cfop = '6.102-3'
+                    cfop = '6.102-3'// VENDA P/ FORA DO ESTADO (SUFRAMA - ISENÇÃO IPI)
                     console.log('cfop venda ALC '+ cfop)
                 }
             }
@@ -2603,7 +2639,7 @@ function getCfop(item){
     //nacionais
     else{
         console.log("Nacionais")
-        if(motivo7 == false && uf != 'SC'){
+        if(motivo7 == false && uf != 'SC' && inscrSuframa == 'false'){ // faturamento outros estados
             if(bonifica != 'Venda'){
                 cfop = '6.910-0'
                 console.log('cfop bonifica outros estados '+ cfop)
@@ -2614,7 +2650,7 @@ function getCfop(item){
             }
         }
         else if(uf == 'SC'){
-            if(bonifica != 'Venda'){
+            if(bonifica != 'Venda'){ // faturamento SC
                 cfop = '5.910-0'
                 console.log('cfop bonifica SC '+ cfop)
             }
@@ -2623,28 +2659,52 @@ function getCfop(item){
                 console.log('cfop venda SC '+ cfop)
             }
         }
-        else if(motivo7 == true){
+        else if(motivo7 == false && inscrSuframa != 'false'){ // cliente sem desoneração mas com código de suframa (só insenção ipi)
+            
             if(uf == 'AM'){
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-1'
+                    cfop = '6.910-0' //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO
+                    console.log('cfop bonifica ZFM sem desoneração'+ cfop)
+                }
+                else{
+                    cfop = '6.102-1' //VENDA P/ FORA DO ESTADO (AREA DE LIVRE COMERCIO E ZFM -S/IPI
+                    console.log('cfop venda ZFM sem desoneração'+ cfop)
+                }
+            }
+
+            else{
+                if(bonifica != 'Venda'){
+                    cfop = '6.910-0' //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO
+                    console.log('cfop bonifica ZFM sem desoneração'+ cfop)
+                }
+                else{
+                    cfop = '6.102-1' //VENDA P/ FORA DO ESTADO (AREA DE LIVRE COMERCIO E ZFM -S/IPI
+                    console.log('cfop venda ZFM sem desoneração'+ cfop)
+                }
+            }
+
+        }
+        else if(motivo7 == true){ // cliente ALC ou ZFM Com desoneração de IPI e ICMS
+            if(uf == 'AM'){
+                if(bonifica != 'Venda'){
+                    cfop = '6.910-1' //BONIFICAÇÃO /AMOSTRA/ BRINDE - ZFM
                     console.log('cfop bonifica ZFM '+ cfop)
                 }
                 else{
-                    cfop = '6.110-0'
+                    cfop = '6.102-3' //VENDA P/ FORA DO ESTADO (SUFRAMA - ISENÇÃO IPI)
                     console.log('cfop venda ZFM '+ cfop)
                 }
             }
             else{
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-5'
+                    cfop = '6.910-3' //BONIFICAÇÃO / DOAÇAO / BRINDE -ALC 040
                     console.log('cfop bonifica ALC '+ cfop)
                 }
                 else{
-                    cfop = '6.110-2'
+                    cfop = '6.102-3' //VENDA P/ FORA DO ESTADO (SUFRAMA - ISENÇÃO IPI)
                     console.log('cfop venda ALC '+ cfop)
                 }
             }
-            
         }
         
     }

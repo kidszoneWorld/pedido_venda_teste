@@ -13,10 +13,11 @@ let currentFilters = {
 };
 
 function formatarCNPJ(cnpj) {
-  const numeros = String(cnpj ?? '').replace(/\D/g, '');
+  let numeros = String(cnpj ?? '').replace(/\D/g, '');
 
-  if (numeros.length !== 14) {
-    return cnpj ?? '';
+
+  if (numeros.length == 13) {
+    numeros = `0${numeros}`
   }
 
   return numeros.replace(
@@ -1647,7 +1648,6 @@ async function showOrderDetails(codPedido) {
       <h3>Detalhes do Pedido: ${detalhes.dados[0].codigo}</h3>
       <p>Cliente: ${detalhes.dados[0].cliente.nomeAbreviado}</p>
       <p>Status: ${detalhes.dados[0].status}</p>
-      <!-- Adicione mais detalhes conforme necessário -->
     `;
     
     // Exiba o modal
