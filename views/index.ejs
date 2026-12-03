@@ -152,11 +152,8 @@
                 <label for="cod_cliente" class="">CÓD CLIENTE:</label> 
                 <input type="text" id="cod_cliente" placeholder="Código Cliente" tabindex="-1">
 
-                
+                <!-- input escondidos  -->
 
-
-
-                  <!-- input escondidos  -->
                 <label for="representanteId" class="esconder">Rep ID:</label> 
                 <input type="text" class="esconder" id="representanteId" placeholder="Rep ID" readonly>
 
@@ -182,12 +179,9 @@
                 <input type="checkbox" class="esconder" id="ehContribuinteIcms" placeholder="ehContribuinteIcms" readonly>
 
                 <label class="esconder" for="insrSuframa">insrSuframa</label> 
-                <input type="text" class="esconder" maxlength="15" ="insrSuframa" placeholder="insrSuframa" readonly>
-
-                
-                  <!-- input escondidos esconder depois -->
-
-
+                <input type="text" class="esconder" id="insrSuframa" placeholder="insrSuframa" readonly>
+               
+                <!-- input escondidos esconder depois -->
 
                 <label class="IE" for="ie">INSCRIÇÃO ESTADO:</label> 
                 <input type="text" id="ie" placeholder="Inscrição Estadual" readonly>
@@ -249,11 +243,10 @@
                 <label class=" label-referencia" for="referencia">ORDEM DE COMPRA:
                     <span class="tooltip1">Digite a ordem de compra do cliente</span>
                 </label> 
-                <input type="text" id="referencia" placeholder="Digite o numero do pedido do cliente (opcional) ">
+                <input type="text" id="referencia"  maxlength="15" placeholder="Digite o numero do pedido do cliente (opcional) ">
 
             </form>
         </div>
-
         <div class="section">
             <div class="section-title">DADOS PEDIDO</div>
             <div class="no-print">

@@ -2609,7 +2609,7 @@ function getCfop(item){
                 }
             }
         }
-        
+
         else if(motivo7 == true){ // cliente ALC ou ZFM Com desoneração de IPI e ICMS
             if(uf == 'AM'){
                 if(bonifica != 'Venda'){
@@ -2623,7 +2623,7 @@ function getCfop(item){
             }
             else{
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-3' //BONIFICAÇÃO / DOAÇAO / BRINDE -ALC 040
+                    cfop = '6.910-5' //BONIFICAÇÃO / AMOSTRA / BRINDE - ALC
                     console.log('cfop bonifica ALC '+ cfop)
                 }
                 else{
@@ -2633,7 +2633,6 @@ function getCfop(item){
             }
             
         }
-        
 
     }
     //nacionais
@@ -2691,17 +2690,17 @@ function getCfop(item){
                     console.log('cfop bonifica ZFM '+ cfop)
                 }
                 else{
-                    cfop = '6.102-3' //VENDA P/ FORA DO ESTADO (SUFRAMA - ISENÇÃO IPI)
+                    cfop = '6.110-0'//VENDA DE MERC NACIONAL DESTINADA A ZFM
                     console.log('cfop venda ZFM '+ cfop)
                 }
             }
             else{
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-3' //BONIFICAÇÃO / DOAÇAO / BRINDE -ALC 040
+                    cfop = '6.910-5' //BONIFICAÇÃO / AMOSTRA / BRINDE - ALC
                     console.log('cfop bonifica ALC '+ cfop)
                 }
                 else{
-                    cfop = '6.102-3' //VENDA P/ FORA DO ESTADO (SUFRAMA - ISENÇÃO IPI)
+                    cfop = '6.110-2' //VENDA DE MERC NACIONAL DESTINADA A ALC
                     console.log('cfop venda ALC '+ cfop)
                 }
             }
