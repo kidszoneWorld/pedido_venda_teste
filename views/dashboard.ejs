@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard DBCorp</title>
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/ace-builds/css/ace.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/ace-builds/css/theme/dreamweaver.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/ace-builds/css/theme/ambiance.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/devextreme-dist/css/dx.light.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/@devexpress/analytics-core/dist/css/dx-analytics.common.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/@devexpress/analytics-core/dist/css/dx-analytics.light.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/@devexpress/analytics-core/dist/css/dx-querybuilder.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-libs/devexpress-dashboard/dist/css/dx-dashboard.light.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/dashboard.css?v=6"
+    >
+</head>
+
+<body>
+    <main class="dashboard-container">
+        <div class="dashboard-busca">
+            <label for="dashboardId">
+                Dashboard
+            </label>
+
+            <select
+                id="dashboardId"
+                disabled
+            >
+                <option value="">
+                    Carregando dashboards...
+                </option>
+            </select>
+
+            <button
+                type="button"
+                id="carregarDashboard"
+                disabled
+            >
+                Carregar Dashboard
+            </button>
+        </div>
+
+        <div
+            id="mensagemDashboard"
+            class="mensagem-dashboard"
+        ></div>
+
+        <div
+            id="dashboardControl"
+            class="dashboard-control"
+        ></div>
+    </main>
+
+    <script src="/dashboard-libs/jquery/dist/jquery.min.js"></script>
+
+    <script src="/dashboard-libs/knockout/build/output/knockout-latest.js"></script>
+
+    <script src="/dashboard-libs/ace-builds/src-min-noconflict/ace.js"></script>
+
+    <script src="/dashboard-libs/ace-builds/src-min-noconflict/ext-language_tools.js"></script>
+
+    <script src="/dashboard-libs/ace-builds/src-min-noconflict/theme-dreamweaver.js"></script>
+
+    <script src="/dashboard-libs/ace-builds/src-min-noconflict/theme-ambiance.js"></script>
+
+    <script src="/dashboard-libs/devextreme-dist/js/dx.all.js"></script>
+
+    <script src="/dashboard-libs/@devexpress/analytics-core/dist/js/dx-analytics-core.min.js"></script>
+
+    <script src="/dashboard-libs/@devexpress/analytics-core/dist/js/dx-querybuilder.min.js"></script>
+
+    <script src="/dashboard-libs/devexpress-dashboard/dist/js/dx-dashboard.min.js"></script>
+
+    <script>
+        window.DASHBOARD_API_URL =
+            JSON.stringify(
+                dashboardApiUrl
+            )
+    </script>
+
+    <script src="/dashboard.js?v=15"></script>
+
+</body>
+</html>

@@ -147,7 +147,40 @@ async function authenticateUser(req, res){
 
 }
 
+function dashboardInternalMiddleware(
+    req,
+    res,
+    next
+) {
+    const chaveRecebida =
+        String(
+            req.headers[
+                'x-dashboard-internal-key'
+            ] || ''
+        );
+
+    const chaveEsperada =
+        String(
+            process.env
+                .DASHBOARD_INTERNAL_KEY ||
+            ''
+        );
+
+    if (
+        !chaveEsperada ||
+        chaveRecebida !== chaveEsperada
+    ) {
+        return res.status(401).json({
+            mensagem:
+                'Acesso interno não autorizado.'
+        });
+    }
+
+    return next();
+}
+
 module.exports = {
     authMiddleware,
-    authenticateUser
+    authenticateUser,
+    dashboardInternalMiddleware
 };

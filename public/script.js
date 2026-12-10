@@ -2590,7 +2590,7 @@ function getCfop(item){
         else if(motivo7 == false && inscrSuframa != 'false'){ // cliente sem desoneração mas com código de suframa (só insenção ipi)
             if(uf == 'AM'){
                 if(bonifica != 'Venda'){ //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO (enquadramento de ipi: ___ puxa pela exceção)
-                    cfop = '6.910-0'
+                    cfop = '6.910-5'
                     console.log('cfop bonifica ZFM '+ cfop)
                 }
                 else{
@@ -2600,7 +2600,7 @@ function getCfop(item){
             }
             else{
                 if(bonifica != 'Venda'){ //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO (enquadramento de ipi: ___ puxa pela exceção)
-                    cfop = '6.910-0'
+                    cfop = '6.910-5'
                     console.log('cfop bonifica ZFM '+ cfop)
                 }
                 else{
@@ -2662,7 +2662,7 @@ function getCfop(item){
             
             if(uf == 'AM'){
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-0' //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO
+                    cfop = '6.910-5' //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO
                     console.log('cfop bonifica ZFM sem desoneração'+ cfop)
                 }
                 else{
@@ -2673,7 +2673,7 @@ function getCfop(item){
 
             else{
                 if(bonifica != 'Venda'){
-                    cfop = '6.910-0' //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO
+                    cfop = '6.910-5' //BONIFICAÇÃO / DOAÇAO / BRINDE - FORA DO ESTADO
                     console.log('cfop bonifica ZFM sem desoneração'+ cfop)
                 }
                 else{

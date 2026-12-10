@@ -3,7 +3,7 @@ const path = require('path');
 const pdfController = require('../controllers/pdfController');
 const orderController = require('../controllers/orderController'); // Importa o controlador
 const invoicesController = require('../controllers/invoicesControllers');
-const { authMiddleware, authenticateUser } = require('../middleware/authMiddleware');
+const { authMiddleware, authenticateUser, dashboardInternalMiddleware } = require('../middleware/authMiddleware');
 const inputOrdersController = require('../controllers/inputOrdersControllers');
 const eficienciaController = require('../controllers/eficienciaController'); 
 const dashboardController =require('../controllers/dashboardDistribuidorController');
@@ -28,6 +28,9 @@ const sellOutDistribuidorController = require('../controllers/sellOutDistribuido
 const sellInDistribuidorController = require('../controllers/sellInDistribuidorController');
 const investPanelController = require('../controllers/investPanelController');
 const estoqueController = require('../controllers/estoqueController');
+const dashboardDBCorpController = require('../controllers/dashboardController');
+
+
 
 // Rota para a página inicial
 router.get('/', authMiddleware, (req, res) => {
@@ -186,6 +189,19 @@ router.get(
             )
         );
     }
+);
+
+router.get(
+    '/api/dashboards',
+    authMiddleware,
+    dashboardDBCorpController
+        .listarDashboards
+);
+
+router.get(
+    '/api/interno/dashboard/:id',
+    dashboardInternalMiddleware,
+    dashboardDBCorpController.obterDashboardInterno
 );
 
 router.get(
@@ -532,6 +548,26 @@ router.get(
         }
     }
 );
+
+
+router.get(
+    '/dashboard',
+    authMiddleware,
+    (req, res) => {
+        return res.render(
+            'dashboard',
+            {
+                dashboardApiUrl:
+                    process.env
+                        .DASHBOARD_API_URL
+            }
+        );
+    }
+);
+
+
+
+
 
 // Rota para a página (video.ejs)
 router.get('/video',authMiddleware, (req, res) => {
