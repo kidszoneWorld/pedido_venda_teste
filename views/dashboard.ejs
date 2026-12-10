@@ -12,47 +12,32 @@
 
     <link
         rel="stylesheet"
-        href="/dashboard-libs/ace-builds/css/ace.css"
+        href="/dashboard-vendor/dx.light.css"
     >
 
     <link
         rel="stylesheet"
-        href="/dashboard-libs/ace-builds/css/theme/dreamweaver.css"
+        href="/dashboard-vendor/dx-analytics.common.css"
     >
 
     <link
         rel="stylesheet"
-        href="/dashboard-libs/ace-builds/css/theme/ambiance.css"
+        href="/dashboard-vendor/dx-analytics.light.css"
     >
 
     <link
         rel="stylesheet"
-        href="/dashboard-libs/devextreme-dist/css/dx.light.css"
+        href="/dashboard-vendor/dx-querybuilder.css"
     >
 
     <link
         rel="stylesheet"
-        href="/dashboard-libs/@devexpress/analytics-core/dist/css/dx-analytics.common.css"
+        href="/dashboard-vendor/dx-dashboard.light.min.css"
     >
 
     <link
         rel="stylesheet"
-        href="/dashboard-libs/@devexpress/analytics-core/dist/css/dx-analytics.light.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/dashboard-libs/@devexpress/analytics-core/dist/css/dx-querybuilder.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/dashboard-libs/devexpress-dashboard/dist/css/dx-dashboard.light.min.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/css/dashboard.css?v=6"
+        href="/css/dashboard.css?v=8"
     >
 </head>
 
@@ -92,37 +77,31 @@
         ></div>
     </main>
 
-    <script src="/dashboard-libs/jquery/dist/jquery.min.js"></script>
+    <script src="/dashboard-vendor/jquery.min.js"></script>
 
-    <script src="/dashboard-libs/knockout/build/output/knockout-latest.js"></script>
+    <script src="/dashboard-vendor/knockout-latest.js"></script>
 
-    <script src="/dashboard-libs/ace-builds/src-min-noconflict/ace.js"></script>
+    <script src="/dashboard-vendor/ace.js"></script>
 
-    <script src="/dashboard-libs/ace-builds/src-min-noconflict/ext-language_tools.js"></script>
+    <script src="/dashboard-vendor/ext-language_tools.js"></script>
 
-    <script src="/dashboard-libs/ace-builds/src-min-noconflict/theme-dreamweaver.js"></script>
+    <script src="/dashboard-vendor/theme-dreamweaver.js"></script>
 
-    <script src="/dashboard-libs/ace-builds/src-min-noconflict/theme-ambiance.js"></script>
+    <script src="/dashboard-vendor/theme-ambiance.js"></script>
 
-    <script src="/dashboard-libs/devextreme-dist/js/dx.all.js"></script>
+    <script src="/dashboard-vendor/dx.all.js"></script>
 
-    <script src="/dashboard-libs/@devexpress/analytics-core/dist/js/dx-analytics-core.min.js"></script>
+    <script src="/dashboard-vendor/dx-analytics-core.min.js"></script>
 
-    <script src="/dashboard-libs/@devexpress/analytics-core/dist/js/dx-querybuilder.min.js"></script>
+    <script src="/dashboard-vendor/dx-querybuilder.min.js"></script>
 
-    <script src="/dashboard-libs/devexpress-dashboard/dist/js/dx-dashboard.min.js"></script>
+    <script src="/dashboard-vendor/dx-dashboard.min.js"></script>
 
+    <script>
+        window.DASHBOARD_API_URL =
+            <%- JSON.stringify(dashboardApiUrl || '') %>;
+    </script>
 
-<script>
-    window.DASHBOARD_API_URL =
-        <%- JSON.stringify(dashboardApiUrl || '') %>;
-</script>
-
-<script src="/dashboard.js?v=17"></script>
-
-
-
-<script src="/dashboard.js?v=16"></script>
-
+    <script src="/dashboard.js?v=21"></script>
 </body>
 </html>

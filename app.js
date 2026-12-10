@@ -152,13 +152,3 @@ module.exports = app;
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
-
-app.use(
-    '/dashboard-libs',
-    express.static(
-        path.join(
-            __dirname,
-            'node_modules'
-        )
-    )
-);
