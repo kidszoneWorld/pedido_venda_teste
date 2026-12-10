@@ -554,19 +554,25 @@ router.get(
     '/dashboard',
     authMiddleware,
     (req, res) => {
+        const dashboardApiUrl =
+            String(
+                process.env.DASHBOARD_API_URL ||
+                ''
+            ).trim();
+
+        console.log(
+            'DASHBOARD_API_URL disponível no servidor:',
+            Boolean(dashboardApiUrl)
+        );
+
         return res.render(
             'dashboard',
             {
-                dashboardApiUrl:
-                    process.env
-                        .DASHBOARD_API_URL
+                dashboardApiUrl
             }
         );
     }
 );
-
-
-
 
 
 // Rota para a página (video.ejs)
