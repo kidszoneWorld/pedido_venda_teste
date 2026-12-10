@@ -556,13 +556,16 @@ router.get(
     (req, res) => {
         const dashboardApiUrl =
             String(
-                process.env.DASHBOARD_API_URL ||
+                process.env
+                    .DASHBOARD_API_URL ||
                 ''
             ).trim();
 
         console.log(
-            'DASHBOARD_API_URL disponível no servidor:',
-            Boolean(dashboardApiUrl)
+            'DASHBOARD_API_URL configurada:',
+            Boolean(
+                dashboardApiUrl
+            )
         );
 
         return res.render(
@@ -573,6 +576,7 @@ router.get(
         );
     }
 );
+
 
 
 // Rota para a página (video.ejs)
