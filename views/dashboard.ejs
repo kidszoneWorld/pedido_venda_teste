@@ -113,12 +113,12 @@
     <script src="/dashboard-libs/devexpress-dashboard/dist/js/dx-dashboard.min.js"></script>
 
 
-    <script>
-        window.DASHBOARD_API_URL =
-             JSON.stringify(
-                dashboardApiUrl || ''
-            ) ;
-    </script>
+<script>
+    window.DASHBOARD_API_URL =
+        <%- JSON.stringify(dashboardApiUrl || '') %>;
+</script>
+
+<script src="/dashboard.js?v=17"></script>
 
 
 
