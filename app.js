@@ -106,7 +106,7 @@ app.use((req, res, next) => {
 
     res.setHeader(
         'Access-Control-Allow-Origin',
-        'https://pedido-de-venda-producao.vercel.app'
+        'https://teste-pedidos.kidszoneworld.com.br'
     );
 
     res.setHeader(
