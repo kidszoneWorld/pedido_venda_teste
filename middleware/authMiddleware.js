@@ -5,7 +5,7 @@ function authMiddleware(req, res, next) {
         return next();
     }
 
-    res.redirect('/login2');
+    res.redirect('/login');
 }
 
 async function authenticateUser(req, res){

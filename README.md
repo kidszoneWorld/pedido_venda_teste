@@ -59,7 +59,7 @@ Estrutura do projeto:
 |       |-eficiencia.css
 |       |-invest_comercial.css
 |       |-invest_promotor.css
-|       |-login2.css
+|       |-login.css
 |       |-logistica.css
 |       |-sellOut.css
 |       |-styles2.css
@@ -163,7 +163,7 @@ Estrutura do projeto:
 |   |-invest_comercial.html
 |   |-invest_promotor.html
 |   |-login.html
-|   |-login2.html
+|   |-login.html
 |   |-logistica.html
 |   |-logisticaFernando.html
 |   |-logisticaJoao.html

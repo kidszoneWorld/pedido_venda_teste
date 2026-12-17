@@ -52,7 +52,7 @@ async function realizarLogout() {
             });
 
         window.location.href =
-            '/login2';
+            '/login';
     } catch (error) {
         console.error(
             'Erro ao realizar logout:',

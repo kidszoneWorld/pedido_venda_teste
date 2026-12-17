@@ -1137,7 +1137,7 @@ async function carregarSessao() {
 
     if (!sessionData.isAuthenticated) {
         window.location.href =
-            '/login2';
+            '/login';
 
         return false;
     }

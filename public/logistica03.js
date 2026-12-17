@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             loadOrderDetailsFromSharePoint();
         } else {
             console.warn('Usuário não autenticado');
-            window.location.href = '/login2'; // Redireciona para a página de login
+            window.location.href = '/login'; // Redireciona para a página de login
         }
     } catch (error) {
         console.error('Erro ao carregar os dados da sessão:', error);
@@ -336,7 +336,7 @@ document.getElementById('logoutButton1').addEventListener('click', async () => {
         document.cookie = cookie.split("=")[0] + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
     });
 
-    window.location.href = '/login2';
+    window.location.href = '/login';
 });
 
 // Função para alternar a visibilidade dos filtros

@@ -39,12 +39,12 @@ router.get('/', authMiddleware, (req, res) => {
 });
 
 // Rota para a página de login
-router.get('/login', (req, res) => {
-    res.render(path.resolve(__dirname, '..', 'views', 'login.ejs'));
-});
+// router.get('/loginDesativado', (req, res) => {
+//     res.render(path.resolve(__dirname, '..', 'views', 'login.ejs'));
+// });
 
-// Rota para a página de login2
-router.get('/login2', (req, res) => {
+// Rota para a página de login
+router.get('/login', (req, res) => {
     res.render(path.resolve(__dirname, '..', 'views', 'login2.ejs'));
 });
 

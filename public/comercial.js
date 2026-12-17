@@ -750,7 +750,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             //await loadOrderDetails(this.value);
         } else {
             console.warn('Usuário não autenticado');
-            window.location.href = '/login2'; // Redireciona para a página de login
+            window.location.href = '/login'; // Redireciona para a página de login
         }
     } catch (error) {
         console.error('Erro ao carregar os dados da sessão:', error);
@@ -1591,7 +1591,7 @@ document
     });
 
     // Redireciona para a página de login
-    window.location.href = '/login2';
+    window.location.href = '/login';
 });
 
 
