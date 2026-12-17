@@ -1,21 +1,21 @@
 {
   "version": 2,
   "builds": [
-      { "src": "app.js", "use": "@vercel/node" }
-  ],
-  "routes": [
-      { "src": "/(.*)", "dest": "app.js" }
+    {
+      "src": "app.js",
+      "use": "@vercel/node"
+    }
   ],
   "redirects": [
     {
       "source": "/",
       "destination": "https://teste-pedidos.kidszoneworld.com.br/",
-      "permanent": true
+      "permanent": false
     },
     {
-      "source": "/:path*",
-      "destination": "https://teste-pedidos.kidszoneworld.com.br/:path*",
-      "permanent": true
+      "source": "/login2",
+      "destination": "https://teste-pedidos.kidszoneworld.com.br/login2",
+      "permanent": false
     }
   ]
 }
