@@ -5,6 +5,17 @@
   ],
   "routes": [
       { "src": "/(.*)", "dest": "app.js" }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://teste-pedidos.kidszoneworld.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://teste-pedidos.kidszoneworld.com.br/:path*",
+      "permanent": true
+    }
   ]
-
 }
