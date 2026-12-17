@@ -10,12 +10,12 @@
     {
       "source": "/",
       "destination": "https://teste-pedidos.kidszoneworld.com.br/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/login2",
       "destination": "https://teste-pedidos.kidszoneworld.com.br/login2",
-      "permanent": false
+      "permanent": true
     }
   ]
 }
