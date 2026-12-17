@@ -152,7 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 'Content-Type': file.type
             }
         });
-
         return {
             name: file.name,
             key: key
